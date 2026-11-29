@@ -1,0 +1,51 @@
+*assetfeed.txt*  Check text for AI writing with the AssetFeed AI Detector
+
+==============================================================================
+INTRODUCTION                                                       *assetfeed*
+
+Checks the selected lines or the current buffer with the AssetFeed AI
+Detector. A floating window shows the AI-written share and the verdict. The
+paragraphs the detector flagged are marked as diagnostics.
+
+The detector reads English text only and needs at least 50 words. The result
+is a probabilistic estimate, not proof. Paragraphs are the blocks of text
+separated by blank lines.
+
+Requires Neovim 0.10 or newer and `curl`.
+
+==============================================================================
+SETUP                                                        *assetfeed-setup*
+
+Create an API key at https://assetfeed.com/api-keys. Set the environment
+variable `ASSETFEED_API_KEY`, or pass the key to setup(): >lua
+
+    require("assetfeed").setup({
+      api_key = nil, -- falls back to ASSETFEED_API_KEY
+      timeout = 60,  -- seconds to wait for the response
+    })
+<
+==============================================================================
+COMMANDS                                                  *assetfeed-commands*
+
+:[range]AssetFeedCheck                                       *:AssetFeedCheck*
+    Check the lines in [range], or the whole buffer when no range is given.
+    Select lines in visual mode and run `:'<,'>AssetFeedCheck` to check only
+    those lines.
+
+:AssetFeedClear                                              *:AssetFeedClear*
+    Remove the diagnostics set by |:AssetFeedCheck|.
+
+==============================================================================
+NETWORK USE                                                *assetfeed-network*
+
+The text you check is sent to
+https://api.assetfeed.com/api/v1/ai-detector/checks with `curl`. Nothing is
+sent until you run |:AssetFeedCheck|. The API key is sent as a bearer token
+and is passed to `curl` on standard input.
+
+Each check uses AssetFeed credits. A text that can't be scored is not
+charged. Pricing: https://assetfeed.com/pricing
+Free check in the browser: https://assetfeed.com/ai-content-detector
+API details: https://assetfeed.com/ai-content-detector/api
+
+ vim:tw=78:ts=8:ft=help:norl:
