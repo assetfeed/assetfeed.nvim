@@ -43,6 +43,9 @@ https://api.assetfeed.com/api/v1/ai-detector/checks with `curl`. Nothing is
 sent until you run |:AssetFeedCheck|. The API key is sent as a bearer token
 and is passed to `curl` on standard input.
 
+Checks made with an API key are not stored and are not used for training.
+Policy: https://assetfeed.com/inference-data-policy
+
 Each check uses AssetFeed credits. A text that can't be scored is not
 charged. Pricing: https://assetfeed.com/pricing
 Free check in the browser: https://assetfeed.com/ai-content-detector

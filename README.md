@@ -35,6 +35,7 @@ require("assetfeed").setup({
 
 - The text you check is sent to `https://api.assetfeed.com/api/v1/ai-detector/checks` with `curl`. Nothing is sent until you run `:AssetFeedCheck`.
 - An AssetFeed API key is required. It is sent as a bearer token and is not written to disk by this plugin. It is passed to `curl` on standard input, so it does not appear in the process list.
+- Checks made with an API key are not stored and are not used for training, see the [inference data policy](https://assetfeed.com/inference-data-policy).
 - Each check uses AssetFeed credits. A text that can't be scored, such as one that is too short or not in English, is not charged. Free accounts get 100 credits a month. Pricing: [assetfeed.com/pricing](https://assetfeed.com/pricing).
 - To try the detector without a key, use the free check in the browser: [assetfeed.com/ai-content-detector](https://assetfeed.com/ai-content-detector).
 - API details: [assetfeed.com/ai-content-detector/api](https://assetfeed.com/ai-content-detector/api). Privacy policy: [assetfeed.com/privacy-policy](https://assetfeed.com/privacy-policy).
